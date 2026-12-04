@@ -33,5 +33,16 @@ pipeline {
                 echo 'Deploying build artifact successfully...'
             }
         }
+        stage("Docker Deploy") {
+            steps {
+                echo 'Deploying Docker image...'
+                bat 'docker build -t myapp:latest .'
+                echo 'Removing any existing Docker container...'
+                bat 'docker rm -f myapp || echo "No existing container to remove."'
+                echo 'Running Docker container...'
+                bat 'docker run -d -p 8080:8080 myapp:latest'
+                echo 'Docker image deployed successfully.'
+            }
+        }
     }
 }
