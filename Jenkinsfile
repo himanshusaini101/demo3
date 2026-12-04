@@ -31,7 +31,6 @@ pipeline {
         stage('Deploy') {
             steps {
                 echo 'Deploying build artifact successfully...'
-                bat 'echo Deployed Build #%BUILD_NUMBER% from branch b1'
             }
         }
     }
