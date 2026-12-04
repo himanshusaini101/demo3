@@ -15,7 +15,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building application...'
+                echo 'Building Jenkins application...'
                 bat 'echo 5 | "C:\\Users\\himan\\AppData\\Local\\Python\\bin\\python.exe" 1.py'
             }
         }
